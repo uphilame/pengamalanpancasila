@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pembelajaran Pancasila - Kelas 6 SD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+            min-height: 100vh;
+            font-size: 18px;
+        }
+        
+        .slide-enter {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide-exit {
+            animation: slideOut 0.5s ease-in;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-50px); }
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .nature-bg {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 80 Q30 60 40 80 Q50 60 60 80 Q70 60 80 80' fill='none' stroke='%2398FB98' stroke-width='2' opacity='0.3'/%3E%3C/svg%3E");
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="nature-bg">
+    <div id="app" class="min-h-screen p-4">
+        <!-- Progress Bar -->
+        <div class="fixed top-0 left-0 w-full bg-white/20 backdrop-blur-sm z-50">
+            <div id="progressBar" class="progress-bar h-2 bg-gradient-to-r from-blue-500 to-orange-500" style="width: 0%"></div>
+        </div>
+        
+        <!-- Main Container -->
+        <div class="max-w-4xl mx-auto pt-8">
+            <!-- S0 - Onboarding -->
+            <div id="s0" class="section slide-enter">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl card-hover">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 bounce">🌟</div>
+                        <h1 class="text-4xl font-bold text-blue-600 mb-4">Selamat Datang!</h1>
+                        <h2 class="text-2xl text-orange-600 mb-6">Pembelajaran Nilai-Nilai Pancasila</h2>
+                    </div>
+                    
+                    <div class="max-w-md mx-auto">
+                        <label class="block text-lg font-semibold text-gray-700 mb-3">Masukkan nama kamu:</label>
+                        <input type="text" id="studentName" class="w-full p-4 border-2 border-blue-300 rounded-xl text-lg focus:border-orange-400 focus:outline-none" placeholder="Nama siswa...">
+                        
+                        <div class="mt-6 p-4 bg-blue-50 rounded-xl">
+                            <h3 class="font-semibold text-blue-700 mb-2">💡 Tips Navigasi:</h3>
+                            <ul class="text-sm text-blue-600 space-y-1">
+                                <li>• Gunakan tombol "Lanjut" untuk melanjutkan</li>
+                                <li>• Gunakan tombol "Kembali" untuk kembali</li>
+                                <li>• Ikuti setiap aktivitas dengan semangat!</li>
+                            </ul>
+                        </div>
+                        
+                        <button onclick="startLearning()" class="w-full mt-6 bg-gradient-to-r from-blue-500 to-orange-500 text-white font-bold py-4 px-6 rounded-xl hover:from-blue-600 hover:to-orange-600 transition-all duration-300 transform hover:scale-105">
+                            🚀 Mulai Belajar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S1 - Activation -->
+            <div id="s1" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🤔</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Pertanyaan Pemantik</h2>
+                    </div>
+                    
+                    <div class="max-w-2xl mx-auto text-center">
+                        <div class="bg-gradient-to-r from-blue-100 to-orange-100 p-6 rounded-xl mb-6">
+                            <p class="text-xl text-gray-700 leading-relaxed">
+                                "Pernahkah kamu membantu teman yang sedang kesulitan? Atau berbagi makanan dengan teman yang tidak membawa bekal?"
+                            </p>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-4 rounded-xl mb-8">
+                            <p class="text-lg text-gray-600">
+                                🌟 Sikap-sikap baik seperti itu adalah cerminan dari nilai-nilai Pancasila lho! 
+                                Yuk, kita pelajari lebih dalam tentang nilai-nilai Pancasila dan bagaimana menerapkannya dalam kehidupan sehari-hari!
+                            </p>
+                        </div>
+                        
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="goBack()" class="bg-gray-500 hover:bg-gray-600 text-white font-black py-4 px-8 rounded-xl transition-all transform hover:scale-105 shadow-lg text-xl">
+                                ← KEMBALI
+                            </button>
+                            <button onclick="goNext()" class="bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 text-white font-black py-4 px-8 rounded-xl transition-all transform hover:scale-105 shadow-lg text-xl">
+                                LANJUT →
+                            </button>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2 - Mini Lesson -->
+            <div id="s2" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-4">📚 Mari Belajar Pancasila</h2>
+                        <div class="text-sm text-gray-500">Slide <span id="slideNumber">1</span> dari 10</div>
+                    </div>
+                    
+                    <div id="lessonContent" class="max-w-3xl mx-auto">
+                        <!-- Slide content will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button id="prevSlide" onclick="previousSlide()" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-xl hover:bg-gray-400 transition-colors" disabled>
+                            ← Sebelumnya
+                        </button>
+                        <button id="nextSlide" onclick="nextSlide()" class="bg-gradient-to-r from-blue-500 to-orange-500 text-white px-6 py-3 rounded-xl hover:from-blue-600 hover:to-orange-600 transition-all">
+                            Selanjutnya →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3 - Interactive Activity 1 -->
+            <div id="s3" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-4">Aktivitas 1: Cocokkan Nilai Pancasila</h2>
+                        <div class="flex justify-center space-x-4 mb-4">
+                            <button onclick="setDifficulty('easy')" class="difficulty-btn bg-green-400 text-white px-4 py-2 rounded-lg hover:bg-green-500">Mudah</button>
+                            <button onclick="setDifficulty('medium')" class="difficulty-btn bg-yellow-400 text-white px-4 py-2 rounded-lg hover:bg-yellow-500">Sedang</button>
+                            <button onclick="setDifficulty('hard')" class="difficulty-btn bg-red-400 text-white px-4 py-2 rounded-lg hover:bg-red-500">Sukar</button>
+                        </div>
+                        <div class="text-sm text-gray-600">Percobaan: <span id="attempts1">0</span>/5</div>
+                    </div>
+                    
+                    <div id="matchingGame" class="max-w-4xl mx-auto">
+                        <!-- Matching game content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4 - Interactive Activity 2 -->
+            <div id="s4" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">🎭</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-4">Aktivitas 2: Simulasi Situasi</h2>
+                        <div class="flex justify-center space-x-4 mb-4">
+                            <button onclick="setRolePlayDifficulty('easy')" class="roleplay-btn bg-green-400 text-white px-4 py-2 rounded-lg hover:bg-green-500">Mudah</button>
+                            <button onclick="setRolePlayDifficulty('medium')" class="roleplay-btn bg-yellow-400 text-white px-4 py-2 rounded-lg hover:bg-yellow-500">Sedang</button>
+                            <button onclick="setRolePlayDifficulty('hard')" class="roleplay-btn bg-red-400 text-white px-4 py-2 rounded-lg hover:bg-red-500">Sukar</button>
+                        </div>
+                        <div class="text-sm text-gray-600">Percobaan: <span id="attempts2">0</span>/5</div>
+                    </div>
+                    
+                    <div id="rolePlayGame" class="max-w-4xl mx-auto">
+                        <!-- Role play content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- S5 - Reflection -->
+            <div id="s5" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🤗</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Refleksi Diri</h2>
+                    </div>
+                    
+                    <div class="max-w-2xl mx-auto">
+                        <div class="space-y-6">
+                            <div class="bg-blue-50 p-6 rounded-xl">
+                                <h3 class="font-semibold text-blue-700 mb-3">💭 Renungkan:</h3>
+                                <p class="text-gray-700 mb-4">Setelah mempelajari nilai-nilai Pancasila, sikap mana yang sudah kamu terapkan dalam kehidupan sehari-hari?</p>
+                                <textarea id="reflection1" class="w-full p-3 border-2 border-blue-200 rounded-lg focus:border-orange-400 focus:outline-none" rows="3" placeholder="Tuliskan refleksimu di sini..."></textarea>
+                            </div>
+                            
+                            <div class="bg-orange-50 p-6 rounded-xl">
+                                <h3 class="font-semibold text-orange-700 mb-3">🎯 Komitmen:</h3>
+                                <p class="text-gray-700 mb-4">Sikap apa yang ingin kamu perbaiki atau terapkan lebih baik lagi?</p>
+                                <textarea id="reflection2" class="w-full p-3 border-2 border-orange-200 rounded-lg focus:border-blue-400 focus:outline-none" rows="3" placeholder="Tuliskan komitmenmu di sini..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-center mt-8">
+                            <button onclick="goToSection(6)" class="bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 text-white font-black py-4 px-8 rounded-xl transition-all transform hover:scale-105 shadow-lg text-xl">
+                                LANJUT KE EVALUASI →
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- S6 - Assessment -->
+            <div id="s6" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">📝</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-4">Evaluasi Pembelajaran</h2>
+                        <div class="text-sm text-gray-600">Soal <span id="questionNumber">1</span> dari 10</div>
+                    </div>
+                    
+                    <div id="assessmentContent" class="max-w-3xl mx-auto">
+                        <!-- Assessment questions will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <div class="text-lg font-semibold text-gray-700">Skor: <span id="currentScore">0</span>/10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7 - Wrap-up -->
+            <div id="s7" class="section hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Selamat! Pembelajaran Selesai</h2>
+                    </div>
+                    
+                    <div class="max-w-3xl mx-auto">
+                        <div class="bg-gradient-to-r from-blue-100 to-orange-100 p-6 rounded-xl mb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">📋 Rangkuman Pembelajaran:</h3>
+                            <ul class="text-gray-700 space-y-2">
+                                <li>• Pancasila memiliki 5 sila yang menjadi dasar negara Indonesia</li>
+                                <li>• Setiap sila memiliki nilai-nilai yang harus diterapkan dalam kehidupan</li>
+                                <li>• Sikap toleransi, gotong royong, dan keadilan adalah contoh penerapan Pancasila</li>
+                                <li>• Kita dapat mempraktikkan nilai Pancasila di rumah, sekolah, dan masyarakat</li>
+                            </ul>
+                        </div>
+                        
+                        <div id="finalFeedback" class="p-6 rounded-xl mb-6">
+                            <!-- Feedback will be populated based on score -->
+                        </div>
+                        
+                        <div class="text-center bg-yellow-50 p-6 rounded-xl">
+                            <p class="text-lg text-gray-700 mb-4">
+                                🌟 "Pancasila bukan hanya untuk dihafal, tetapi untuk diamalkan dalam kehidupan sehari-hari. 
+                                Jadilah generasi penerus yang bangga dengan nilai-nilai luhur bangsa Indonesia!"
+                            </p>
+                            <button onclick="restartModule()" class="bg-gradient-to-r from-blue-500 to-orange-500 text-white font-bold py-3 px-6 rounded-xl hover:from-blue-600 hover:to-orange-600 transition-all">
+                                🔄 Ulangi Pembelajaran
+                            </button>
+                        </div>
+                        
+                        <div class="flex justify-center mt-8">
+                            <button onclick="goToSection(6)" class="bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 text-white font-black py-4 px-8 rounded-xl transition-all transform hover:scale-105 shadow-lg text-xl">
+                                SELESAI →
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 0;
+        let studentName = '';
+        let currentSlide = 0;
+        let currentDifficulty = 'easy';
+        let attempts1 = 0;
+        let attempts2 = 0;
+        let completedDifficulties1 = [];
+        let completedDifficulties2 = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = [];
+        let quickAttempts = 0;
+        let currentQuickQuestion = 0;
+
+        // Lesson slides data
+        const lessonSlides = [
+            {
+                title: "Apa itu Pancasila?",
+                content: `
+                    <div class="text-center">
+                        <div class="mb-6">
+                            <svg width="120" height="80" viewBox="0 0 120 80" class="mx-auto border-2 border-gray-300">
+                                <!-- Red stripe -->
+                                <rect x="0" y="0" width="120" height="40" fill="#FF0000"/>
+                                <!-- White stripe -->
+                                <rect x="0" y="40" width="120" height="40" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            <strong>Pancasila</strong> adalah <strong>dasar negara Indonesia</strong> yang terdiri dari <strong>5 sila</strong>. 
+                            <strong>Pancasila</strong> menjadi <strong>pedoman hidup</strong> bangsa Indonesia dalam berbagai aspek kehidupan.
+                        </p>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Pertama: Ketuhanan Yang Maha Esa ⭐",
+                content: `
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">⭐</div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3"><strong>Ketuhanan Yang Maha Esa</strong></h3>
+                        <p class="text-gray-700 mb-4"><strong>Nilai:</strong> <strong>Beriman</strong> dan <strong>bertakwa</strong> kepada Tuhan, <strong>toleransi beragama</strong></p>
+                        <div class="bg-white p-4 rounded-lg">
+                            <strong>Contoh sikap:</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• Rajin beribadah sesuai agama masing-masing</li>
+                                <li>• Menghormati teman yang berbeda agama</li>
+                                <li>• Tidak mengganggu orang lain saat beribadah</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Kedua: Kemanusiaan yang Adil dan Beradab 👥",
+                content: `
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">👥</div>
+                        <h3 class="text-xl font-bold text-green-700 mb-3"><strong>Kemanusiaan yang Adil dan Beradab</strong></h3>
+                        <p class="text-gray-700 mb-4"><strong>Nilai:</strong> <strong>Menghargai harkat dan martabat manusia</strong></p>
+                        <div class="bg-white p-4 rounded-lg">
+                            <strong>Contoh sikap:</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• Membantu teman yang kesulitan</li>
+                                <li>• Tidak membully atau mengejek orang lain</li>
+                                <li>• Memperlakukan semua orang dengan baik</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ketiga: Persatuan Indonesia 🤝",
+                content: `
+                    <div class="bg-red-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">🤝</div>
+                        <h3 class="text-xl font-bold text-red-700 mb-3"><strong>Persatuan Indonesia</strong></h3>
+                        <p class="text-gray-700 mb-4"><strong>Nilai:</strong> <strong>Cinta tanah air</strong>, <strong>rela berkorban</strong> untuk bangsa</p>
+                        <div class="bg-white p-4 rounded-lg">
+                            <strong>Contoh sikap:</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• Bangga menggunakan produk Indonesia</li>
+                                <li>• Menjaga persatuan di sekolah</li>
+                                <li>• Tidak membeda-bedakan teman berdasarkan suku</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Keempat: Kerakyatan 🗳️",
+                content: `
+                    <div class="bg-yellow-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">🗳️</div>
+                        <h3 class="text-xl font-bold text-yellow-700 mb-3"><strong>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</strong></h3>
+                        <p class="text-gray-700 mb-4"><strong>Nilai:</strong> <strong>Musyawarah mufakat</strong>, <strong>demokrasi</strong></p>
+                        <div class="bg-white p-4 rounded-lg">
+                            <strong>Contoh sikap:</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• Ikut serta dalam pemilihan ketua kelas</li>
+                                <li>• Menghargai pendapat orang lain</li>
+                                <li>• Mencari solusi bersama saat ada masalah</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Kelima: Keadilan Sosial ⚖️",
+                content: `
+                    <div class="bg-purple-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">⚖️</div>
+                        <h3 class="text-xl font-bold text-purple-700 mb-3"><strong>Keadilan Sosial bagi Seluruh Rakyat Indonesia</strong></h3>
+                        <p class="text-gray-700 mb-4"><strong>Nilai:</strong> <strong>Keadilan</strong>, <strong>gotong royong</strong>, <strong>tolong menolong</strong></p>
+                        <div class="bg-white p-4 rounded-lg">
+                            <strong>Contoh sikap:</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• Berbagi dengan teman yang membutuhkan</li>
+                                <li>• Gotong royong membersihkan kelas</li>
+                                <li>• Tidak pilih kasih dalam berteman</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Penerapan di Rumah 🏠",
+                content: `
+                    <div class="bg-orange-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">🏠</div>
+                        <h3 class="text-xl font-bold text-orange-700 mb-3"><strong>Pancasila di Rumah</strong></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg">
+                                <strong class="text-blue-600">Sila 1:</strong> <strong>Berdoa</strong> sebelum makan
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <strong class="text-green-600">Sila 2:</strong> <strong>Menghormati orang tua</strong>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <strong class="text-red-600">Sila 3:</strong> <strong>Menjaga nama baik keluarga</strong>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <strong class="text-yellow-600">Sila 4:</strong> <strong>Musyawarah keluarga</strong>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <strong class="text-purple-600">Sila 5:</strong> <strong>Membantu pekerjaan rumah</strong>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Penerapan di Sekolah 🏫",
+                content: `
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">🏫</div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3"><strong>Pancasila di Sekolah</strong></h3>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-lg flex items-center">
+                                <span class="text-2xl mr-3">📚</span>
+                                <span><strong>Belajar dengan tekun</strong> dan <strong>berdoa</strong> sebelum belajar</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg flex items-center">
+                                <span class="text-2xl mr-3">🤝</span>
+                                <span><strong>Berteman dengan siapa saja</strong> tanpa <strong>membeda-bedakan</strong></span>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg flex items-center">
+                                <span class="text-2xl mr-3">🧹</span>
+                                <span><strong>Gotong royong</strong> membersihkan kelas</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Kesalahan Umum ❌",
+                content: `
+                    <div class="bg-red-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">❌</div>
+                        <h3 class="text-xl font-bold text-red-700 mb-3"><strong>Hindari Sikap Ini!</strong></h3>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-red-400">
+                                <strong>Intoleransi:</strong> <strong>Mengejek agama</strong> atau kepercayaan orang lain
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-red-400">
+                                <strong>Diskriminasi:</strong> <strong>Membeda-bedakan teman</strong> berdasarkan suku atau agama
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-red-400">
+                                <strong>Egois:</strong> Hanya <strong>mementingkan diri sendiri</strong>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-red-400">
+                                <strong>Tidak adil:</strong> <strong>Pilih kasih</strong> dalam berteman
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Latihan Cepat 🏃‍♂️",
+                content: `
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <div class="text-6xl text-center mb-4">🏃‍♂️</div>
+                        <h3 class="text-xl font-bold text-green-700 mb-3">Ayo Berlatih!</h3>
+                        <div class="text-center mb-3">
+                            <span class="text-sm text-gray-600">Percobaan: <span id="quickAttempts">0</span>/5</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg" id="quickPracticeContent">
+                            <!-- Content will be generated by JavaScript -->
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Quick practice questions
+        const quickPracticeQuestions = [
+            {
+                situation: "Temanmu yang berbeda agama sedang beribadah di mushola sekolah.",
+                question: "Sikap yang sesuai dengan Pancasila adalah...",
+                options: [
+                    "Mengganggu dan mengajak bermain",
+                    "Menghormati dan tidak mengganggu",
+                    "Mengejek karena berbeda agama"
+                ],
+                correct: 1
+            },
+            {
+                situation: "Saat kerja kelompok, ada teman yang pendapatnya berbeda denganmu.",
+                question: "Yang harus kamu lakukan adalah...",
+                options: [
+                    "Memaksakan pendapatmu saja",
+                    "Mendengarkan dan mencari solusi bersama",
+                    "Mengabaikan pendapatnya"
+                ],
+                correct: 1
+            },
+            {
+                situation: "Temanmu lupa membawa uang jajan dan terlihat lapar.",
+                question: "Sikap yang mencerminkan Pancasila adalah...",
+                options: [
+                    "Pura-pura tidak melihat",
+                    "Berbagi makananmu dengannya",
+                    "Menyuruhnya pulang saja"
+                ],
+                correct: 1
+            },
+            {
+                situation: "Di kelas ada teman baru dari daerah yang berbeda.",
+                question: "Yang sebaiknya kamu lakukan adalah...",
+                options: [
+                    "Mengejek logat bicaranya",
+                    "Mengajaknya berteman dan bermain bersama",
+                    "Mengabaikannya karena berbeda"
+                ],
+                correct: 1
+            },
+            {
+                situation: "Saat upacara bendera, ada teman yang tidak khidmat.",
+                question: "Sikap yang benar adalah...",
+                options: [
+                    "Ikut-ikutan tidak khidmat",
+                    "Tetap khidmat dan mengingatkan dengan baik",
+                    "Melaporkan ke guru dengan marah"
+                ],
+                correct: 1
+            }
+        ];
+
+        // Assessment questions - 30% LOTS (Lower Order Thinking Skills), 70% HOTS (Higher Order Thinking Skills)
+        const assessmentQuestions = [
+            // LOTS Questions (3 questions - 30%)
+            {
+                question: "Pancasila terdiri dari berapa sila?",
+                options: ["3 sila", "4 sila", "5 sila", "6 sila"],
+                correct: 2,
+                type: "LOTS"
+            },
+            {
+                question: "Sila pertama Pancasila adalah...",
+                options: ["Kemanusiaan yang adil dan beradab", "Ketuhanan Yang Maha Esa", "Persatuan Indonesia", "Keadilan sosial"],
+                correct: 1,
+                type: "LOTS"
+            },
+            {
+                question: "Lambang sila kelima Pancasila adalah...",
+                options: ["Bintang", "Rantai", "Pohon beringin", "Padi dan kapas"],
+                correct: 3,
+                type: "LOTS"
+            },
+            
+            // HOTS Questions (7 questions - 70%)
+            {
+                question: "Jika temanmu yang berbeda agama mengundangmu ke acara keagamaan mereka, sikap yang paling tepat untuk menunjukkan toleransi adalah...",
+                options: [
+                    "Menolak dengan halus karena berbeda keyakinan",
+                    "Datang dan ikut serta dalam semua ritual keagamaan mereka",
+                    "Berterima kasih atas undangan dan menghormati acara mereka tanpa melanggar keyakinan sendiri",
+                    "Mengajak mereka untuk ikut acara keagamaanmu sebagai gantinya"
+                ],
+                correct: 2,
+                type: "HOTS"
+            },
+            {
+                question: "Dalam sebuah diskusi kelompok, ada anggota yang pendapatnya selalu diabaikan karena dia berasal dari daerah terpencil. Sebagai ketua kelompok, tindakan yang paling mencerminkan nilai Pancasila adalah...",
+                options: [
+                    "Membiarkan saja karena mayoritas sudah setuju",
+                    "Meminta semua anggota mendengarkan pendapatnya dan mempertimbangkan dengan adil",
+                    "Menyuruhnya diam karena pendapatnya tidak relevan",
+                    "Memindahkannya ke kelompok lain agar tidak mengganggu"
+                ],
+                correct: 1,
+                type: "HOTS"
+            },
+            {
+                question: "Sekolahmu akan mengadakan pentas seni budaya daerah. Beberapa teman menolak tampil karena merasa budaya daerah mereka 'ketinggalan zaman'. Bagaimana cara terbaik untuk mengatasi masalah ini sesuai nilai Pancasila?",
+                options: [
+                    "Membiarkan mereka tidak tampil dan mencari pengganti",
+                    "Memaksa mereka tampil karena sudah menjadi tugas",
+                    "Menjelaskan pentingnya keberagaman budaya dan membantu mereka bangga dengan budayanya",
+                    "Mengubah acara menjadi pentas budaya modern saja"
+                ],
+                correct: 2,
+                type: "HOTS"
+            },
+            {
+                question: "Kamu melihat ada konflik antara dua kelompok siswa karena perbedaan pendapat tentang cara mengerjakan proyek kelas. Analisis tindakan mana yang paling tepat untuk menyelesaikan konflik ini?",
+                options: [
+                    "Memihak kelompok yang lebih kuat agar konflik cepat selesai",
+                    "Melaporkan ke guru tanpa mencoba menyelesaikan sendiri",
+                    "Mengajak kedua kelompok bermusyawarah untuk mencari solusi yang menguntungkan semua pihak",
+                    "Mengabaikan konflik karena bukan urusanmu"
+                ],
+                correct: 2,
+                type: "HOTS"
+            },
+            {
+                question: "Di kelasmu ada teman yang keluarganya kurang mampu sehingga tidak bisa ikut study tour. Beberapa teman mengusulkan untuk mengumpulkan uang membantu, tapi ada yang menolak. Evaluasi sikap mana yang paling sesuai dengan sila kelima Pancasila?",
+                options: [
+                    "Tidak ikut membantu karena bukan tanggung jawab pribadi",
+                    "Membantu secara diam-diam agar tidak memalukan teman tersebut",
+                    "Mengorganisir bantuan bersama dengan cara yang tidak merendahkan martabat teman tersebut",
+                    "Menyarankan teman tersebut untuk tidak ikut saja"
+                ],
+                correct: 2,
+                type: "HOTS"
+            },
+            {
+                question: "Dalam pemilihan ketua OSIS, kandidat yang kamu dukung kalah tipis. Kamu mendengar ada kecurangan dalam penghitungan suara. Tindakan yang paling mencerminkan nilai demokrasi Pancasila adalah...",
+                options: [
+                    "Menerima hasil dengan lapang dada tanpa melakukan apa-apa",
+                    "Mengajukan protes secara formal melalui jalur yang benar dengan bukti yang valid",
+                    "Mengajak teman-teman untuk tidak mengakui ketua OSIS yang terpilih",
+                    "Menyebarkan isu kecurangan tanpa bukti yang jelas"
+                ],
+                correct: 1,
+                type: "HOTS"
+            },
+            {
+                question: "Kamu diminta menjadi penengah dalam konflik antara teman yang beragama berbeda karena salah paham tentang praktik keagamaan. Strategi penyelesaian yang paling tepat adalah...",
+                options: [
+                    "Menyuruh mereka untuk tidak membahas agama lagi",
+                    "Memihak salah satu pihak yang menurutmu benar",
+                    "Memfasilitasi dialog untuk saling memahami dan menghormati perbedaan",
+                    "Melaporkan masalah ini kepada guru agama"
+                ],
+                correct: 2,
+                type: "HOTS"
+            }
+        ];
+
+        // Matching game data
+        const matchingData = {
+            easy: {
+                values: ["Ketuhanan", "Kemanusiaan", "Persatuan"],
+                examples: ["Rajin beribadah", "Membantu teman", "Cinta tanah air"]
+            },
+            medium: {
+                values: ["Sila 1", "Sila 2", "Sila 4", "Sila 5"],
+                examples: ["Toleransi beragama", "Tidak membully", "Musyawarah", "Gotong royong"]
+            },
+            hard: {
+                values: ["Ketuhanan Yang Maha Esa", "Kemanusiaan yang Adil dan Beradab", "Kerakyatan", "Keadilan Sosial"],
+                examples: ["Menghormati tempat ibadah", "Memperlakukan semua orang sama", "Menghargai pendapat minoritas", "Berbagi dengan yang membutuhkan"]
+            }
+        };
+
+        // Role play scenarios
+        const rolePlayScenarios = {
+            easy: [
+                {
+                    situation: "Temanmu lupa membawa pensil saat ujian",
+                    options: [
+                        { text: "Meminjamkan pensil cadangan", correct: true, sila: "Sila 2 & 5" },
+                        { text: "Pura-pura tidak tahu", correct: false },
+                        { text: "Menyuruhnya meminjam ke orang lain", correct: false }
+                    ]
+                },
+                {
+                    situation: "Ada teman baru dari daerah lain di kelasmu",
+                    options: [
+                        { text: "Mengajaknya bermain bersama", correct: true, sila: "Sila 2 & 3" },
+                        { text: "Mengejek logat bicaranya", correct: false },
+                        { text: "Mengabaikannya", correct: false }
+                    ]
+                },
+                {
+                    situation: "Temanmu tidak membawa bekal dan terlihat lapar",
+                    options: [
+                        { text: "Berbagi makananmu dengannya", correct: true, sila: "Sila 2 & 5" },
+                        { text: "Makan sendiri tanpa peduli", correct: false },
+                        { text: "Menyuruhnya beli di kantin", correct: false }
+                    ]
+                },
+                {
+                    situation: "Saat upacara bendera, temanmu tidak khidmat",
+                    options: [
+                        { text: "Tetap khidmat dan mengingatkan dengan baik", correct: true, sila: "Sila 1 & 3" },
+                        { text: "Ikut-ikutan tidak khidmat", correct: false },
+                        { text: "Melaporkan ke guru dengan marah", correct: false }
+                    ]
+                },
+                {
+                    situation: "Temanmu jatuh dan terluka di halaman sekolah",
+                    options: [
+                        { text: "Segera membantu dan membawanya ke UKS", correct: true, sila: "Sila 2 & 5" },
+                        { text: "Tertawa karena lucu", correct: false },
+                        { text: "Mengabaikan dan pergi", correct: false }
+                    ]
+                }
+            ],
+            medium: [
+                {
+                    situation: "Saat pemilihan ketua kelas, kandidat yang kamu dukung kalah",
+                    options: [
+                        { text: "Menerima hasil dan mendukung ketua terpilih", correct: true, sila: "Sila 4" },
+                        { text: "Marah dan tidak mau bekerja sama", correct: false },
+                        { text: "Mengajak teman untuk tidak patuh", correct: false }
+                    ]
+                },
+                {
+                    situation: "Temanmu yang berbeda agama mengundangmu ke acara keagamaan",
+                    options: [
+                        { text: "Menghormati dan berterima kasih atas undangan", correct: true, sila: "Sila 1 & 2" },
+                        { text: "Menolak dengan kasar", correct: false },
+                        { text: "Mengejek kepercayaannya", correct: false }
+                    ]
+                },
+                {
+                    situation: "Dalam kerja kelompok, ada teman yang malas dan tidak mau bekerja",
+                    options: [
+                        { text: "Mengajak bicara baik-baik dan membagi tugas yang adil", correct: true, sila: "Sila 4 & 5" },
+                        { text: "Mengerjakan sendiri tanpa melibatkannya", correct: false },
+                        { text: "Melaporkan langsung ke guru", correct: false }
+                    ]
+                },
+                {
+                    situation: "Temanmu dari suku yang berbeda diejek karena makanan tradisionalnya",
+                    options: [
+                        { text: "Membela temanmu dan menjelaskan keberagaman budaya", correct: true, sila: "Sila 2 & 3" },
+                        { text: "Ikut mengejek agar tidak dikucilkan", correct: false },
+                        { text: "Diam saja karena takut", correct: false }
+                    ]
+                },
+                {
+                    situation: "Saat diskusi kelas, pendapatmu berbeda dengan mayoritas teman",
+                    options: [
+                        { text: "Menyampaikan pendapat dengan sopan dan mendengarkan yang lain", correct: true, sila: "Sila 4" },
+                        { text: "Memaksakan pendapatmu dengan keras", correct: false },
+                        { text: "Langsung menyerah dan mengikuti mayoritas", correct: false }
+                    ]
+                }
+            ],
+            hard: [
+                {
+                    situation: "Dalam diskusi kelompok, ada anggota yang pendapatnya selalu diabaikan karena dia pendiam",
+                    options: [
+                        { text: "Meminta pendapatnya dan mendengarkan dengan baik", correct: true, sila: "Sila 2 & 4" },
+                        { text: "Ikut mengabaikan karena mayoritas setuju", correct: false },
+                        { text: "Membiarkan saja karena bukan urusanmu", correct: false }
+                    ]
+                },
+                {
+                    situation: "Sekolahmu mengadakan bakti sosial untuk korban bencana alam",
+                    options: [
+                        { text: "Ikut serta dan mengajak teman-teman berpartisipasi", correct: true, sila: "Sila 2, 3 & 5" },
+                        { text: "Tidak ikut karena tidak mengenal korbannya", correct: false },
+                        { text: "Hanya menyumbang seadanya tanpa antusias", correct: false }
+                    ]
+                },
+                {
+                    situation: "Ada konflik antara dua kelompok teman di kelas karena perbedaan pendapat",
+                    options: [
+                        { text: "Menjadi penengah dan mengajak musyawarah untuk mencari solusi", correct: true, sila: "Sila 3 & 4" },
+                        { text: "Memihak salah satu kelompok yang lebih kuat", correct: false },
+                        { text: "Menghindar dan tidak mau terlibat", correct: false }
+                    ]
+                },
+                {
+                    situation: "Temanmu dari keluarga kurang mampu malu karena tidak bisa ikut study tour",
+                    options: [
+                        { text: "Mengajak teman-teman untuk patungan membantu biayanya", correct: true, sila: "Sila 2 & 5" },
+                        { text: "Pura-pura tidak tahu masalahnya", correct: false },
+                        { text: "Mengatakan itu bukan tanggung jawabmu", correct: false }
+                    ]
+                },
+                {
+                    situation: "Saat lomba antar kelas, wasit membuat keputusan yang merugikan kelasmu",
+                    options: [
+                        { text: "Menerima keputusan dengan sportif dan tetap bermain fair", correct: true, sila: "Sila 4 & 5" },
+                        { text: "Protes keras dan menuduh wasit tidak adil", correct: false },
+                        { text: "Mengajak teman untuk boikot lomba", correct: false }
+                    ]
+                }
+            ]
+        };
+
+        // Initialize
+        function startLearning() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                alert('Silakan masukkan nama terlebih dahulu!');
+                return;
+            }
+            studentName = name;
+            
+            // Update welcome message in S1
+            document.querySelector('#s1 .text-xl').innerHTML = `
+                "Hai <strong>${studentName}</strong>! Pernahkah kamu membantu teman yang sedang kesulitan? Atau berbagi makanan dengan teman yang tidak membawa bekal?"
+            `;
+            
+            goToSection(1);
+            playSound('success');
+        }
+
+        function goToSection(section) {
+            // Hide current section
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            
+            // Show target section
+            document.getElementById(`s${section}`).classList.remove('hidden');
+            document.getElementById(`s${section}`).classList.add('slide-enter');
+            
+            currentSection = section;
+            updateProgress();
+            updateNavigation();
+            
+            // Initialize section-specific content
+            if (section === 2) {
+                initializeLesson();
+            } else if (section === 3) {
+                initializeActivity1();
+            } else if (section === 4) {
+                initializeActivity2();
+            } else if (section === 6) {
+                initializeAssessment();
+            } else if (section === 7) {
+                showFinalResults();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (currentSection / 7) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function updateNavigation() {
+            // Navigation buttons removed - each section handles its own navigation
+        }
+
+        function goBack() {
+            if (currentSection > 1) {
+                goToSection(currentSection - 1);
+            }
+        }
+
+        function goNext() {
+            if (currentSection < 7) {
+                // Check completion requirements
+                if (currentSection === 3 && !window.activity1Completed) {
+                    alert('Selesaikan dulu Aktivitas 1 dengan 5 kali percobaan sebelum lanjut!');
+                    return;
+                }
+                if (currentSection === 4 && !window.activity2Completed) {
+                    alert('Selesaikan dulu Aktivitas 2 dengan 5 kali percobaan sebelum lanjut!');
+                    return;
+                }
+                goToSection(currentSection + 1);
+            }
+        }
+
+        // Lesson functions
+        function initializeLesson() {
+            currentSlide = 0;
+            showSlide(0);
+        }
+
+        function showSlide(index) {
+            const slide = lessonSlides[index];
+            document.getElementById('lessonContent').innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">${slide.title}</h3>
+                </div>
+                ${slide.content}
+            `;
+            
+            document.getElementById('slideNumber').textContent = index + 1;
+            
+            // Initialize quick practice if on that slide
+            if (index === lessonSlides.length - 1) {
+                initializeQuickPractice();
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevSlide').disabled = index === 0;
+            document.getElementById('nextSlide').textContent = index === lessonSlides.length - 1 ? 'Selesai' : 'Selanjutnya →';
+            
+            if (index === 0) {
+                document.getElementById('prevSlide').classList.add('opacity-50');
+            } else {
+                document.getElementById('prevSlide').classList.remove('opacity-50');
+            }
+            
+            // Disable next button on quick practice slide until completed
+            if (index === lessonSlides.length - 1 && !window.quickPracticeCompleted) {
+                document.getElementById('nextSlide').disabled = true;
+                document.getElementById('nextSlide').classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < lessonSlides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                playSound('click');
+            } else {
+                // Check if quick practice is completed before allowing to proceed
+                if (window.quickPracticeCompleted) {
+                    goToSection(3);
+                } else {
+                    alert('Selesaikan dulu latihan cepat 5 kali percobaan sebelum lanjut!');
+                }
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+                playSound('click');
+            }
+        }
+
+        function initializeQuickPractice() {
+            quickAttempts = 0;
+            currentQuickQuestion = 0;
+            document.getElementById('quickAttempts').textContent = quickAttempts;
+            showQuickQuestion();
+        }
+
+        function showQuickQuestion() {
+            const question = quickPracticeQuestions[currentQuickQuestion];
+            const contentDiv = document.getElementById('quickPracticeContent');
+            
+            contentDiv.innerHTML = `
+                <p class="font-semibold mb-3">Situasi: ${question.situation}</p>
+                <p class="mb-4">${question.question}</p>
+                <div class="space-y-2">
+                    ${question.options.map((option, index) => `
+                        <button onclick="checkQuickAnswer(${index})" class="quick-answer-btn w-full text-left p-3 bg-gray-100 rounded-lg hover:bg-blue-100 transition-colors">
+                            ${option}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quickResult" class="mt-4 hidden"></div>
+            `;
+        }
+
+        function checkQuickAnswer(selectedIndex) {
+            quickAttempts++;
+            document.getElementById('quickAttempts').textContent = quickAttempts;
+            
+            const question = quickPracticeQuestions[currentQuickQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            const resultDiv = document.getElementById('quickResult');
+            
+            // Disable all buttons
+            document.querySelectorAll('.quick-answer-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            });
+            
+            resultDiv.classList.remove('hidden');
+            
+            if (isCorrect) {
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        ✅ Benar! Sikap ini mencerminkan nilai-nilai Pancasila.
+                    </div>
+                `;
+                playSound('success');
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                        ❌ Kurang tepat. Jawaban yang benar adalah: ${question.options[question.correct]}.
+                    </div>
+                `;
+                playSound('error');
+            }
+            
+            // Move to next question or finish
+            setTimeout(() => {
+                if (quickAttempts < 5 && currentQuickQuestion < quickPracticeQuestions.length - 1) {
+                    currentQuickQuestion++;
+                    showQuickQuestion();
+                } else if (quickAttempts < 5) {
+                    // Reset to first question if we've gone through all
+                    currentQuickQuestion = 0;
+                    showQuickQuestion();
+                } else {
+                    // Finished 5 attempts - enable next slide button
+                    resultDiv.innerHTML = `
+                        <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded text-center">
+                            🎯 Latihan selesai! Kamu sudah mencoba 5 kali. Sekarang bisa lanjut ke aktivitas berikutnya!
+                        </div>
+                    `;
+                    // Enable the next slide button
+                    document.getElementById('nextSlide').disabled = false;
+                    document.getElementById('nextSlide').classList.remove('opacity-50', 'cursor-not-allowed');
+                    window.quickPracticeCompleted = true;
+                }
+            }, 2000);
+        }
+
+        // Activity 1 functions
+        function initializeActivity1() {
+            attempts1 = 0;
+            completedDifficulties1 = [];
+            document.getElementById('attempts1').textContent = attempts1;
+            setDifficulty('easy');
+            updateDifficultyButtons1();
+        }
+
+        function updateDifficultyButtons1() {
+            const buttons = document.querySelectorAll('.difficulty-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['easy', 'medium', 'hard'];
+                const level = levels[index];
+                
+                const levelNames = { easy: 'Mudah', medium: 'Sedang', hard: 'Sukar' };
+                
+                if (completedDifficulties1.includes(level)) {
+                    btn.classList.add('bg-green-500', 'text-white');
+                    btn.innerHTML = levelNames[level] + ' ✓';
+                    // Disable completed levels
+                    btn.disabled = true;
+                    btn.classList.add('opacity-75', 'cursor-not-allowed');
+                } else {
+                    btn.classList.remove('bg-green-500');
+                    btn.innerHTML = levelNames[level];
+                }
+                
+                // Disable harder levels until easier ones are completed
+                if (level === 'medium' && !completedDifficulties1.includes('easy')) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else if (level === 'hard' && !completedDifficulties1.includes('medium')) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else if (!completedDifficulties1.includes(level)) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            });
+        }
+
+        function setDifficulty(level) {
+            // Check if this level is unlocked
+            if (level === 'medium' && !completedDifficulties1.includes('easy')) {
+                playSound('error');
+                alert('Selesaikan level Mudah terlebih dahulu!');
+                return;
+            }
+            if (level === 'hard' && !completedDifficulties1.includes('medium')) {
+                playSound('error');
+                alert('Selesaikan level Sedang terlebih dahulu!');
+                return;
+            }
+            
+            playSound('select');
+            currentDifficulty = level;
+            
+            // Update button styles
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-blue-500');
+            });
+            event.target.classList.add('ring-2', 'ring-blue-500');
+            
+            generateMatchingGame(level);
+        }
+
+        function autoSetDifficulty(level) {
+            currentDifficulty = level;
+            
+            // Update button styles - find the correct button by level
+            document.querySelectorAll('.difficulty-btn').forEach((btn, index) => {
+                btn.classList.remove('ring-2', 'ring-blue-500');
+                const levels = ['easy', 'medium', 'hard'];
+                if (levels[index] === level) {
+                    btn.classList.add('ring-2', 'ring-blue-500');
+                }
+            });
+            
+            generateMatchingGame(level);
+        }
+
+        function generateMatchingGame(level) {
+            const data = matchingData[level];
+            
+            // Shuffle the examples array while keeping the correct mapping
+            const shuffledExamples = [...data.examples];
+            const shuffleMapping = [];
+            
+            // Create a mapping of original indices to shuffled indices
+            for (let i = shuffledExamples.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledExamples[i], shuffledExamples[j]] = [shuffledExamples[j], shuffledExamples[i]];
+            }
+            
+            // Create mapping for correct answers
+            data.examples.forEach((example, originalIndex) => {
+                const newIndex = shuffledExamples.indexOf(example);
+                shuffleMapping[newIndex] = originalIndex;
+            });
+            
+            // Store the mapping for checking answers
+            window.currentShuffleMapping = shuffleMapping;
+            
+            const gameContainer = document.getElementById('matchingGame');
+            
+            gameContainer.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-center">Nilai Pancasila</h3>
+                        <div id="values" class="space-y-3">
+                            ${data.values.map((value, index) => `
+                                <div class="value-item bg-blue-100 p-4 rounded-lg cursor-pointer hover:bg-blue-200 transition-colors" 
+                                     data-index="${index}" onclick="selectValue(${index})">
+                                    ${value}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-center">Contoh Sikap</h3>
+                        <div id="examples" class="space-y-3">
+                            ${shuffledExamples.map((example, index) => `
+                                <div class="example-item bg-orange-100 p-4 rounded-lg cursor-pointer hover:bg-orange-200 transition-colors" 
+                                     data-index="${index}" onclick="selectExample(${index})">
+                                    ${example}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="checkMatching()" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors">
+                        Periksa Jawaban
+                    </button>
+                </div>
+                <div id="matchingResult" class="mt-4"></div>
+            `;
+        }
+
+        let selectedValue = -1;
+        let selectedExample = -1;
+        let matches = [];
+
+        function selectValue(index) {
+            // Remove previous selection
+            document.querySelectorAll('.value-item').forEach(item => {
+                item.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-300');
+            });
+            
+            // Add selection to clicked item
+            document.querySelector(`[data-index="${index}"].value-item`).classList.add('ring-2', 'ring-blue-500', 'bg-blue-300');
+            selectedValue = index;
+            
+            if (selectedExample !== -1) {
+                addMatch();
+            }
+        }
+
+        function selectExample(index) {
+            // Remove previous selection
+            document.querySelectorAll('.example-item').forEach(item => {
+                item.classList.remove('ring-2', 'ring-orange-500', 'bg-orange-300');
+            });
+            
+            // Add selection to clicked item
+            document.querySelector(`[data-index="${index}"].example-item`).classList.add('ring-2', 'ring-orange-500', 'bg-orange-300');
+            selectedExample = index;
+            
+            if (selectedValue !== -1) {
+                addMatch();
+            }
+        }
+
+        function addMatch() {
+            matches.push({ value: selectedValue, example: selectedExample });
+            
+            // Visual feedback
+            document.querySelector(`[data-index="${selectedValue}"].value-item`).classList.add('opacity-50');
+            document.querySelector(`[data-index="${selectedExample}"].example-item`).classList.add('opacity-50');
+            
+            // Reset selections
+            selectedValue = -1;
+            selectedExample = -1;
+            
+            playSound('click');
+        }
+
+        function checkMatching() {
+            attempts1++;
+            document.getElementById('attempts1').textContent = attempts1;
+            
+            let correct = 0;
+            matches.forEach(match => {
+                // Use the shuffle mapping to check correct answers
+                const correctExampleIndex = window.currentShuffleMapping[match.example];
+                if (match.value === correctExampleIndex) {
+                    correct++;
+                }
+            });
+            
+            const resultDiv = document.getElementById('matchingResult');
+            const total = matchingData[currentDifficulty].values.length;
+            
+            if (correct === total) {
+                // Mark current difficulty as completed
+                if (!completedDifficulties1.includes(currentDifficulty)) {
+                    completedDifficulties1.push(currentDifficulty);
+                }
+                
+                const allCompleted = completedDifficulties1.includes('easy') && 
+                                   completedDifficulties1.includes('medium') && 
+                                   completedDifficulties1.includes('hard');
+                
+                const levelNames = { easy: 'Mudah', medium: 'Sedang', hard: 'Sukar' };
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded text-center">
+                        🎉 Sempurna! Level ${levelNames[currentDifficulty]} selesai! (${correct}/${total})
+                        ${allCompleted ? '<br>🏆 Semua level selesai! Bisa lanjut ke aktivitas berikutnya!' : '<br>📚 Coba level yang lebih sulit!'}
+                    </div>
+                `;
+                playSound('success');
+                
+                updateDifficultyButtons1();
+                
+                if (allCompleted) {
+                    window.activity1Completed = true;
+                    setTimeout(() => {
+                        goToSection(4);
+                    }, 2000);
+                } else {
+                    // Reset for next level
+                    matches = [];
+                    setTimeout(() => {
+                        // Auto-select next difficulty if available
+                        if (currentDifficulty === 'easy') {
+                            autoSetDifficulty('medium');
+                        } else if (currentDifficulty === 'medium') {
+                            autoSetDifficulty('hard');
+                        }
+                    }, 2000);
+                }
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded text-center">
+                        Skor: ${correct}/${total}. ${attempts1 < 5 ? 'Coba lagi!' : 'Sudah 5 kali percobaan untuk level ini.'}
+                    </div>
+                `;
+                playSound('error');
+                
+                if (attempts1 >= 5) {
+                    // Mark current difficulty as completed even if not perfect
+                    if (!completedDifficulties1.includes(currentDifficulty)) {
+                        completedDifficulties1.push(currentDifficulty);
+                    }
+                    updateDifficultyButtons1();
+                    
+                    const allCompleted = completedDifficulties1.includes('easy') && 
+                                       completedDifficulties1.includes('medium') && 
+                                       completedDifficulties1.includes('hard');
+                    
+                    if (allCompleted) {
+                        window.activity1Completed = true;
+                        setTimeout(() => {
+                            goToSection(4);
+                        }, 2000);
+                    } else {
+                        // Reset attempts for next level
+                        attempts1 = 0;
+                        document.getElementById('attempts1').textContent = attempts1;
+                        setTimeout(() => {
+                            if (currentDifficulty === 'easy') {
+                                autoSetDifficulty('medium');
+                            } else if (currentDifficulty === 'medium') {
+                                autoSetDifficulty('hard');
+                            }
+                        }, 2000);
+                    }
+                } else {
+                    // Reset for retry
+                    matches = [];
+                    setTimeout(() => {
+                        generateMatchingGame(currentDifficulty);
+                    }, 1500);
+                }
+            }
+        }
+
+        // Activity 2 functions
+        let currentLevelAttempts2 = 0;
+        
+        function initializeActivity2() {
+            attempts2 = 0;
+            currentLevelAttempts2 = 0;
+            correctAnswersInLevel = 0;
+            currentScenarioIndex = 0;
+            completedDifficulties2 = [];
+            document.getElementById('attempts2').textContent = attempts2;
+            
+            // Initialize with easy difficulty without requiring click event
+            currentDifficulty = 'easy';
+            document.querySelectorAll('.roleplay-btn').forEach((btn, index) => {
+                btn.classList.remove('ring-2', 'ring-blue-500');
+                if (index === 0) { // Easy button
+                    btn.classList.add('ring-2', 'ring-blue-500');
+                }
+            });
+            
+            updateDifficultyButtons2();
+            generateRolePlay('easy');
+        }
+
+        function updateDifficultyButtons2() {
+            const buttons = document.querySelectorAll('.roleplay-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['easy', 'medium', 'hard'];
+                const level = levels[index];
+                const levelNames = { easy: 'Mudah', medium: 'Sedang', hard: 'Sukar' };
+                
+                if (completedDifficulties2.includes(level)) {
+                    btn.classList.add('bg-green-500', 'text-white');
+                    btn.innerHTML = levelNames[level] + ' ✓';
+                    // Disable completed levels
+                    btn.disabled = true;
+                    btn.classList.add('opacity-75', 'cursor-not-allowed');
+                } else {
+                    btn.classList.remove('bg-green-500');
+                    btn.innerHTML = levelNames[level];
+                }
+                
+                // Disable harder levels until easier ones are completed
+                if (level === 'medium' && !completedDifficulties2.includes('easy')) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else if (level === 'hard' && !completedDifficulties2.includes('medium')) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else if (!completedDifficulties2.includes(level)) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            });
+        }
+
+        function setRolePlayDifficulty(level) {
+            // Check if this level is unlocked
+            if (level === 'medium' && !completedDifficulties2.includes('easy')) {
+                alert('Selesaikan level Mudah terlebih dahulu!');
+                return;
+            }
+            if (level === 'hard' && !completedDifficulties2.includes('medium')) {
+                alert('Selesaikan level Sedang terlebih dahulu!');
+                return;
+            }
+            
+            currentDifficulty = level;
+            currentLevelAttempts2 = 0; // Reset attempts for new level
+            correctAnswersInLevel = 0; // Reset correct answers for new level
+            currentScenarioIndex = 0; // Reset scenario index
+            
+            // Reset used scenarios for this level
+            if (!window.usedScenarios) {
+                window.usedScenarios = {};
+            }
+            window.usedScenarios[level] = [];
+            
+            // Update button styles
+            document.querySelectorAll('.roleplay-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-blue-500');
+            });
+            
+            // Find and highlight the correct button
+            const levels = ['easy', 'medium', 'hard'];
+            const levelIndex = levels.indexOf(level);
+            if (levelIndex !== -1) {
+                document.querySelectorAll('.roleplay-btn')[levelIndex].classList.add('ring-2', 'ring-blue-500');
+            }
+            
+            generateRolePlay(level);
+        }
+
+        function autoSetRolePlayDifficulty(level) {
+            currentDifficulty = level;
+            currentLevelAttempts2 = 0;
+            correctAnswersInLevel = 0;
+            currentScenarioIndex = 0;
+            
+            // Reset used scenarios for this level
+            if (!window.usedScenarios) {
+                window.usedScenarios = {};
+            }
+            window.usedScenarios[level] = [];
+            
+            // Update button styles - find the correct button by level
+            document.querySelectorAll('.roleplay-btn').forEach((btn, index) => {
+                btn.classList.remove('ring-2', 'ring-blue-500');
+                const levels = ['easy', 'medium', 'hard'];
+                if (levels[index] === level) {
+                    btn.classList.add('ring-2', 'ring-blue-500');
+                }
+            });
+            
+            generateRolePlay(level);
+        }
+
+        function generateRolePlay(level) {
+            const scenarios = rolePlayScenarios[level];
+            
+            // Initialize used scenarios array for this level if not exists
+            if (!window.usedScenarios) {
+                window.usedScenarios = {};
+            }
+            if (!window.usedScenarios[level]) {
+                window.usedScenarios[level] = [];
+            }
+            
+            // Get available scenarios (not used yet)
+            let availableScenarios = scenarios.filter((_, index) => 
+                !window.usedScenarios[level].includes(index)
+            );
+            
+            // If all scenarios used, reset the used list
+            if (availableScenarios.length === 0) {
+                window.usedScenarios[level] = [];
+                availableScenarios = [...scenarios];
+            }
+            
+            // Select random scenario from available ones
+            const randomIndex = Math.floor(Math.random() * availableScenarios.length);
+            const selectedScenario = availableScenarios[randomIndex];
+            
+            // Mark this scenario as used
+            const originalIndex = scenarios.indexOf(selectedScenario);
+            window.usedScenarios[level].push(originalIndex);
+            
+            // Shuffle the options to randomize answer positions
+            const shuffledOptions = [...selectedScenario.options];
+            const originalIndices = shuffledOptions.map((_, index) => index);
+            
+            // Fisher-Yates shuffle
+            for (let i = shuffledOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+                [originalIndices[i], originalIndices[j]] = [originalIndices[j], originalIndices[i]];
+            }
+            
+            const gameContainer = document.getElementById('rolePlayGame');
+            gameContainer.innerHTML = `
+                <div class="bg-gradient-to-r from-blue-50 to-orange-50 p-6 rounded-xl mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">🎭 Situasi:</h3>
+                    <p class="text-lg text-gray-700">${selectedScenario.situation}</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <h4 class="text-lg font-semibold text-gray-800">Apa yang akan kamu lakukan?</h4>
+                    ${shuffledOptions.map((option, index) => `
+                        <button onclick="selectRolePlayAnswer(${originalIndices[index]}, ${option.correct}, '${option.sila || ''}')" 
+                                class="w-full text-left p-4 bg-white border-2 border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-all">
+                            ${option.text}
+                        </button>
+                    `).join('')}
+                </div>
+                
+                <div id="rolePlayResult" class="mt-6"></div>
+            `;
+        }
+
+        let currentScenarioIndex = 0;
+        let correctAnswersInLevel = 0;
+        
+        function selectRolePlayAnswer(index, isCorrect, sila) {
+            attempts2++;
+            currentLevelAttempts2++;
+            document.getElementById('attempts2').textContent = attempts2;
+            
+            const resultDiv = document.getElementById('rolePlayResult');
+            
+            // Disable all buttons
+            document.querySelectorAll('#rolePlayGame button').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            });
+            
+            if (isCorrect) {
+                correctAnswersInLevel++;
+                
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        ✅ Pilihan yang tepat! Sikap ini mencerminkan ${sila} Pancasila.
+                        <div class="mt-2 text-sm">Lanjut ke situasi berikutnya...</div>
+                    </div>
+                `;
+                playSound('success');
+                
+                // Check if we've completed 5 attempts for this level
+                if (currentLevelAttempts2 >= 5) {
+                    // Mark current difficulty as completed
+                    if (!completedDifficulties2.includes(currentDifficulty)) {
+                        completedDifficulties2.push(currentDifficulty);
+                    }
+                    
+                    const allCompleted = completedDifficulties2.includes('easy') && 
+                                       completedDifficulties2.includes('medium') && 
+                                       completedDifficulties2.includes('hard');
+                    
+                    setTimeout(() => {
+                        resultDiv.innerHTML = `
+                            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded text-center">
+                                🎉 Level ${currentDifficulty} selesai! (${correctAnswersInLevel} jawaban benar dari 5 percobaan)
+                                <div class="mt-2 text-sm">${allCompleted ? '🏆 Semua level selesai! Lanjut ke refleksi!' : '📚 Lanjut ke level berikutnya!'}</div>
+                            </div>
+                        `;
+                        
+                        updateDifficultyButtons2();
+                        
+                        if (allCompleted) {
+                            window.activity2Completed = true;
+                            setTimeout(() => {
+                                goToSection(5);
+                            }, 2000);
+                        } else {
+                            // Reset for next level
+                            correctAnswersInLevel = 0;
+                            currentScenarioIndex = 0;
+                            currentLevelAttempts2 = 0;
+                            setTimeout(() => {
+                                // Auto-select next difficulty if available
+                                if (currentDifficulty === 'easy') {
+                                    autoSetRolePlayDifficulty('medium');
+                                } else if (currentDifficulty === 'medium') {
+                                    autoSetRolePlayDifficulty('hard');
+                                }
+                            }, 2000);
+                        }
+                    }, 1500);
+                } else {
+                    // Continue with next scenario in same level
+                    setTimeout(() => {
+                        currentScenarioIndex++;
+                        generateRolePlay(currentDifficulty);
+                    }, 2000);
+                }
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                        ❌ Pilihan kurang tepat. ${currentLevelAttempts2 < 5 ? 'Coba pikirkan lagi sikap yang sesuai dengan nilai Pancasila.' : 'Sudah 5 kali percobaan untuk level ini.'}
+                    </div>
+                `;
+                playSound('error');
+                
+                if (currentLevelAttempts2 >= 5) {
+                    // Mark current difficulty as completed even if not perfect
+                    if (!completedDifficulties2.includes(currentDifficulty)) {
+                        completedDifficulties2.push(currentDifficulty);
+                    }
+                    updateDifficultyButtons2();
+                    
+                    const allCompleted = completedDifficulties2.includes('easy') && 
+                                       completedDifficulties2.includes('medium') && 
+                                       completedDifficulties2.includes('hard');
+                    
+                    if (allCompleted) {
+                        window.activity2Completed = true;
+                        setTimeout(() => {
+                            goToSection(5);
+                        }, 2000);
+                    } else {
+                        // Reset for next level
+                        correctAnswersInLevel = 0;
+                        currentScenarioIndex = 0;
+                        currentLevelAttempts2 = 0;
+                        setTimeout(() => {
+                            if (currentDifficulty === 'easy') {
+                                autoSetRolePlayDifficulty('medium');
+                            } else if (currentDifficulty === 'medium') {
+                                autoSetRolePlayDifficulty('hard');
+                            }
+                        }, 2000);
+                    }
+                } else {
+                    setTimeout(() => {
+                        generateRolePlay(currentDifficulty);
+                    }, 1500);
+                }
+            }
+        }
+
+        // Assessment functions
+        function initializeAssessment() {
+            currentQuestion = 0;
+            score = 0;
+            answers = [];
+            document.getElementById('currentScore').textContent = score;
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            const question = assessmentQuestions[index];
+            document.getElementById('questionNumber').textContent = index + 1;
+            
+            document.getElementById('assessmentContent').innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">${question.question}</h3>
+                    <div class="space-y-3">
+                        ${question.options.map((option, optIndex) => `
+                            <button onclick="selectAnswer(${optIndex})" 
+                                    class="answer-btn w-full text-left p-4 bg-gray-50 border-2 border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-all">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = assessmentQuestions[currentQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            
+            answers.push({
+                question: currentQuestion,
+                selected: selectedIndex,
+                correct: isCorrect
+            });
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('currentScore').textContent = score;
+            }
+            
+            // Visual feedback - only show selection, not correct/incorrect
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons[selectedIndex].classList.add('bg-blue-100', 'border-blue-400');
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            playSound('click');
+            
+            setTimeout(() => {
+                if (currentQuestion < assessmentQuestions.length - 1) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                } else {
+                    goToSection(7);
+                }
+            }, 1500);
+        }
+
+        // Final results
+        function showFinalResults() {
+            const percentage = (score / assessmentQuestions.length) * 100;
+            const feedbackDiv = document.getElementById('finalFeedback');
+            
+            let feedback = '';
+            let recommendation = '';
+            
+            if (percentage >= 80) {
+                feedback = `
+                    <div class="bg-green-100 border border-green-400 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">🏆 Luar Biasa!</h3>
+                        <p class="text-green-700">Skor kamu: ${score}/${assessmentQuestions.length} (${percentage.toFixed(0)}%)</p>
+                        <p class="mt-2">Kamu sudah memahami nilai-nilai Pancasila dengan sangat baik! Terus terapkan dalam kehidupan sehari-hari.</p>
+                    </div>
+                `;
+                recommendation = "Pengayaan: Coba pelajari lebih dalam tentang sejarah Pancasila dan tokoh-tokoh yang berperan dalam perumusannya.";
+            } else if (percentage >= 60) {
+                feedback = `
+                    <div class="bg-yellow-100 border border-yellow-400 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-3">👍 Bagus!</h3>
+                        <p class="text-yellow-700">Skor kamu: ${score}/${assessmentQuestions.length} (${percentage.toFixed(0)}%)</p>
+                        <p class="mt-2">Pemahaman kamu tentang Pancasila sudah cukup baik. Terus berlatih menerapkan nilai-nilainya!</p>
+                    </div>
+                `;
+                recommendation = "Standar: Perbanyak latihan dengan contoh-contoh penerapan Pancasila dalam berbagai situasi.";
+            } else {
+                feedback = `
+                    <div class="bg-red-100 border border-red-400 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-red-700 mb-3">💪 Semangat!</h3>
+                        <p class="text-red-700">Skor kamu: ${score}/${assessmentQuestions.length} (${percentage.toFixed(0)}%)</p>
+                        <p class="mt-2">Jangan menyerah! Mari pelajari kembali materi Pancasila dengan lebih teliti.</p>
+                    </div>
+                `;
+                recommendation = "Remedial: Ulangi pembelajaran dari awal dan fokus pada pemahaman setiap sila beserta contoh penerapannya.";
+            }
+            
+            feedbackDiv.innerHTML = feedback + `
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-semibold text-blue-700 mb-2">📋 Rekomendasi:</h4>
+                    <p class="text-blue-600">${recommendation}</p>
+                </div>
+            `;
+        }
+
+        function restartModule() {
+            currentSection = 0;
+            currentSlide = 0;
+            attempts1 = 0;
+            attempts2 = 0;
+            currentLevelAttempts2 = 0;
+            correctAnswersInLevel = 0;
+            currentScenarioIndex = 0;
+            currentQuestion = 0;
+            score = 0;
+            answers = [];
+            quickAttempts = 0;
+            currentQuickQuestion = 0;
+            completedDifficulties1 = [];
+            completedDifficulties2 = [];
+            
+            // Reset completion flags
+            window.quickPracticeCompleted = false;
+            window.activity1Completed = false;
+            window.activity2Completed = false;
+            
+            // Reset used scenarios
+            window.usedScenarios = {};
+            
+            document.getElementById('studentName').value = '';
+            goToSection(0);
+        }
+
+        // Sound effects system
+        let audioContext;
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            
+            const sounds = {
+                hover: { freq: 800, duration: 0.1, type: 'sine' },
+                click: { freq: 600, duration: 0.15, type: 'square' },
+                select: { freq: 900, duration: 0.2, type: 'triangle' },
+                success: { 
+                    notes: [
+                        { freq: 523, duration: 0.2 }, // C
+                        { freq: 659, duration: 0.2 }, // E
+                        { freq: 784, duration: 0.3 }  // G
+                    ]
+                },
+                error: { 
+                    notes: [
+                        { freq: 400, duration: 0.15 },
+                        { freq: 350, duration: 0.15 },
+                        { freq: 300, duration: 0.2 }
+                    ]
+                },
+                navigation: { freq: 700, duration: 0.25, type: 'sawtooth' },
+                complete: {
+                    notes: [
+                        { freq: 523, duration: 0.15 }, // C
+                        { freq: 659, duration: 0.15 }, // E
+                        { freq: 784, duration: 0.15 }, // G
+                        { freq: 1047, duration: 0.3 }  // C high
+                    ]
+                }
+            };
+
+            const sound = sounds[type];
+            if (!sound) return;
+
+            if (sound.notes) {
+                // Play sequence of notes
+                sound.notes.forEach((note, index) => {
+                    setTimeout(() => {
+                        playTone(note.freq, note.duration, 'sine');
+                    }, index * 150);
+                });
+            } else {
+                // Play single tone
+                playTone(sound.freq, sound.duration, sound.type || 'sine');
+            }
+        }
+
+        function playTone(frequency, duration, type = 'sine') {
+            try {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = type;
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (error) {
+                console.log('Audio not supported');
+            }
+        }
+
+        // Initialize the module
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977fbfbaf32a6009',t:'MTc1NjY3NzA4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
